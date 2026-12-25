@@ -52,7 +52,7 @@ Definition used here: monthly agency revenue minus business costs, freelancers a
 | **Net** | **356,000** | **641,700** | **902,800** |
 | Founder delivery + freelancer hours | ~49 | ~102 | ~156 |
 
-Base reaches the goal with about 40,000 Ft of headroom. It needs about 9 sites sold in total by June and 8 retained. **I consider it ambitious, not likely by default** with zero references today. Plan cash on the conservative case.
+Base reaches the goal with about 40,000 Ft of headroom. It needs 8 sites sold between February and June, all retained on Care. **I consider it ambitious, not likely by default** with zero references today. Plan cash on the conservative case.
 
 Minimum run-rate to reach 600,000 net is roughly 0.95M Ft revenue per month.
 
