@@ -1,0 +1,5 @@
+---
+import { path, site, type Language } from '../data/site';
+const { lang } = Astro.props as { lang: Language };
+---
+<a class="wordmark" href={path(lang)} aria-label={site[lang].ui.home}>EA AGENCY</a>

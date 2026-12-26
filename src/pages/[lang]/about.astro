@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { langPaths, site, type Language } from '../../data/site';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+const { about } = site[lang];
+---
+<SiteLayout lang={lang} page="about" title={about.title} description={about.intro}>
+  <PageIntro title={about.title} intro={about.intro} />
+  <section class="section">
+    <div class="wrap split">
+      <h2 class="section-title">{about.approachTitle}</h2>
+      <div class="prose">{about.approach.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+  <section class="section section-tint">
+    <div class="wrap split">
+      <h2 class="section-title">{about.valuesTitle}</h2>
+      <ul class="statements">{about.values.map((v) => <li><h3>{v.title}</h3><p>{v.text}</p></li>)}</ul>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</SiteLayout>

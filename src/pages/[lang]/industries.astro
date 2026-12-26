@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ConceptScreen from '../../components/ConceptScreen.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { langPaths, path, site, type Language } from '../../data/site';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+const { industries, ui } = site[lang];
+---
+<SiteLayout lang={lang} page="industries" title={industries.title} description={industries.intro}>
+  <PageIntro title={industries.title} intro={industries.intro} />
+  {industries.items.map((item) => (
+    <section class="section trade" id={item.id} aria-labelledby={`${item.id}-title`}>
+      <div class="wrap trade-grid">
+        <div>
+          <h2 class="section-title" id={`${item.id}-title`}>{item.name}</h2>
+          <p class="section-lead">{item.text}</p>
+          <ul class="ruled">{item.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="text-link" href={path(lang, 'contact')}>{item.link}</a>
+        </div>
+        <figure class="trade-figure">
+          <ConceptScreen kind={item.id} lang={lang} />
+          <figcaption>{ui.conceptTag}</figcaption>
+        </figure>
+      </div>
+    </section>
+  ))}
+  <CtaBand lang={lang} />
+</SiteLayout>

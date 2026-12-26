@@ -1,0 +1,14 @@
+---
+import { path, site, type Language } from '../data/site';
+const { lang } = Astro.props as { lang: Language };
+const { cta } = site[lang];
+---
+<section class="cta-band">
+  <div class="wrap cta-grid">
+    <h2>{cta.title}</h2>
+    <div>
+      <p>{cta.text}</p>
+      <a class="button button-light" href={path(lang, 'contact')}>{cta.button}</a>
+    </div>
+  </div>
+</section>

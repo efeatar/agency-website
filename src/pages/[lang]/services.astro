@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { langPaths, path, site, type Language } from '../../data/site';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+const { services, ui } = site[lang];
+---
+<SiteLayout lang={lang} page="services" title={services.title} description={services.intro}>
+  <PageIntro title={services.title} intro={services.intro}>
+    <ul class="jump-links">{services.items.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul>
+  </PageIntro>
+  {services.items.map((s) => (
+    <section class="section detail" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="wrap split">
+        <div>
+          <h2 class="section-title" id={`${s.id}-title`}>{s.name}</h2>
+          <p class="section-lead">{s.text}</p>
+          <a class="button button-primary" href={`${path(lang, 'contact')}?service=${s.id}`} aria-label={`${ui.quote}: ${s.name}`}>{ui.quote}</a>
+        </div>
+        <div>
+          <h3 class="list-title">{services.includes}</h3>
+          <ul class="ruled">{s.points.map((p) => <li>{p}</li>)}</ul>
+          <p class="note">{s.note}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+  <CtaBand lang={lang} />
+</SiteLayout>

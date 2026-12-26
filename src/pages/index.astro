@@ -1,0 +1,41 @@
+---
+// Language choice. No IP or browser-language redirect.
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '../styles/global.css';
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const description = 'EA Agency is a digital agency in Budapest. Choose English or Magyar.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#641D32" />
+    <title>EA Agency | Digital agency in Budapest</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={Astro.site ? 'index,follow' : 'noindex,nofollow'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {Astro.site && (
+      <>
+        <link rel="canonical" href={abs('/')} />
+        <link rel="alternate" hreflang="en" href={abs('/en/')} />
+        <link rel="alternate" hreflang="hu" href={abs('/hu/')} />
+        <link rel="alternate" hreflang="x-default" href={abs('/')} />
+        <meta property="og:url" content={abs('/')} />
+        <meta property="og:image" content={abs('/og-en.png')} />
+      </>
+    )}
+    <meta property="og:title" content="EA Agency" />
+    <meta property="og:description" content={description} />
+  </head>
+  <body class="gateway">
+    <main class="wrap">
+      <h1>EA AGENCY</h1>
+      <ul>
+        <li><a href="/en/" hreflang="en">English<span>Digital agency in Budapest</span></a></li>
+        <li lang="hu"><a href="/hu/" hreflang="hu">Magyar<span>Digitális ügynökség Budapesten</span></a></li>
+      </ul>
+    </main>
+  </body>
+</html>

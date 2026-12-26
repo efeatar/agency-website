@@ -1,0 +1,19 @@
+---
+// One static 404 serves both languages, so it shows both.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { path, site } from '../data/site';
+---
+<SiteLayout lang="en" title={site.en.notFound.title} description={site.en.notFound.text} noindex standalone>
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>{site.en.notFound.title}</h1>
+      <p>{site.en.notFound.text}</p>
+      <a class="text-link" href={path('en')}>{site.en.notFound.link}</a>
+      <div lang="hu">
+        <h2>{site.hu.notFound.title}</h2>
+        <p>{site.hu.notFound.text}</p>
+        <a class="text-link" href={path('hu')}>{site.hu.notFound.link}</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

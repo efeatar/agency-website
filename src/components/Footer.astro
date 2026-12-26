@@ -1,0 +1,24 @@
+---
+import Wordmark from './Wordmark.astro';
+import { path, site, type Language } from '../data/site';
+import { legalLabels } from '../data/legal';
+const { lang } = Astro.props as { lang: Language };
+const { nav, ui } = site[lang];
+const legalKeys = ['privacy', 'terms', 'imprint'] as const;
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <Wordmark lang={lang} />
+      <p class="footer-line">{ui.footerLine}</p>
+      <p class="footer-place">{ui.location}</p>
+    </div>
+    <nav aria-label={lang === 'en' ? 'Footer' : 'Lábléc'}>
+      <ul>{(['services', 'industries', 'work', 'about', 'contact'] as const).map((key) => <li><a href={path(lang, key)}>{nav[key]}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={legalLabels[lang].heading}>
+      <ul>{legalKeys.map((key) => <li><a href={path(lang, key)}>{legalLabels[lang][key]}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="wrap footer-end">© {new Date().getFullYear()} EA Agency</div>
+</footer>

@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { path, site, type Language, type PageKey } from '../data/site';
+
+interface Props {
+  lang: Language;
+  title: string;
+  description: string;
+  page?: PageKey | '';
+  noindex?: boolean;
+  /** 404 and similar pages have no address of their own. */
+  standalone?: boolean;
+}
+const { lang, title, description, page = '', noindex = false, standalone = false } = Astro.props;
+const fullTitle = `${title} | EA Agency`;
+// Astro.site comes from SITE_URL. Without a confirmed domain we publish no absolute URLs and ask not to be indexed.
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const canonical = standalone ? undefined : abs(path(lang, page));
+const hidden = noindex || !Astro.site;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#641D32" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={hidden ? 'noindex,nofollow' : 'index,follow'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={abs(path('en', page))} />
+        <link rel="alternate" hreflang="hu" href={abs(path('hu', page))} />
+        <link rel="alternate" hreflang="x-default" href={abs(page ? path('en', page) : '/')} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EA Agency" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'hu_HU'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {Astro.site && (
+      <>
+        <meta property="og:image" content={abs(`/og-${lang}.png`)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{site[lang].ui.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

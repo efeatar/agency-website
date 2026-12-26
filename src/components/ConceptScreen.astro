@@ -1,0 +1,29 @@
+---
+// A drawn mock-up of a concept website. Fictional businesses only: no prices, reviews, phone numbers or addresses.
+import type { ConceptKind, Language } from '../data/site';
+interface Props { kind: ConceptKind; lang: Language }
+const { kind, lang } = Astro.props;
+const copy = {
+  auto: {
+    en: { brand: 'NORTHLINE', head: 'Your car, sorted properly.', button: 'Request a quote', list: ['Diagnostics', 'Brakes & suspension', 'Scheduled service'], alt: 'Concept website for a car workshop: dark page with a large headline and a list of services.' },
+    hu: { brand: 'NORTHLINE', head: 'Az autód, rendesen megcsinálva.', button: 'Ajánlatot kérek', list: ['Diagnosztika', 'Fék és futómű', 'Időszakos szerviz'], alt: 'Koncepció-weboldal autószerviznek: sötét oldal nagy címsorral és szolgáltatáslistával.' },
+  },
+  barber: {
+    en: { brand: 'FORM & FADE', head: 'Sharp cuts. No rush.', button: 'Book a chair', list: ['Skin fade', 'Scissor cut', 'Beard shape'], alt: 'Concept website for a barbershop: heavy type, a striped panel and a menu of cuts.' },
+    hu: { brand: 'FORM & FADE', head: 'Precíz vágás. Kapkodás nélkül.', button: 'Időpontot kérek', list: ['Skin fade', 'Ollós vágás', 'Szakálligazítás'], alt: 'Koncepció-weboldal borbélyüzletnek: erős tipográfia, csíkos panel és szolgáltatáslista.' },
+  },
+  beauty: {
+    en: { brand: 'Luma', head: 'Skin care, explained before you book.', button: 'Ask a question', list: ['Facial treatments', 'Skin consultation', 'Aftercare'], alt: 'Concept website for a skin studio: soft rose page with a serif headline and arched shape.' },
+    hu: { brand: 'Luma', head: 'Bőrápolás, érthetően, még foglalás előtt.', button: 'Kérdezek', list: ['Arckezelések', 'Bőrkonzultáció', 'Utóápolás'], alt: 'Koncepció-weboldal skin stúdiónak: lágy rózsaszín oldal talpas címsorral és íves formával.' },
+  },
+}[kind][lang];
+---
+<div class:list={['screen', `screen-${kind}`]} role="img" aria-label={copy.alt}>
+  <div class="screen-inner" aria-hidden="true">
+    <div class="s-bar"><span class="s-brand">{copy.brand}</span><span class="s-burger"></span></div>
+    <div class="s-art"></div>
+    <div class="s-head">{copy.head}</div>
+    <div class="s-button">{copy.button}</div>
+    <ul class="s-list">{copy.list.map((item) => <li>{item}</li>)}</ul>
+  </div>
+</div>

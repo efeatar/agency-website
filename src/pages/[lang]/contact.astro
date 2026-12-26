@@ -1,0 +1,49 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { langPaths, path, site, type Language } from '../../data/site';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+const { contact, services } = site[lang];
+const f = contact.fields;
+const messages = { sending: contact.sending, send: contact.send, sent: contact.sent, ...contact.errors };
+---
+<SiteLayout lang={lang} page="contact" title={contact.title} description={contact.intro}>
+  <PageIntro title={contact.title} intro={contact.intro} />
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form id="contact-form" class="form" action="/api/contact" method="post" data-messages={JSON.stringify(messages)}>
+        <p class="notice" id="form-unavailable" role="status" hidden>{contact.unavailable}</p>
+        <noscript><p class="notice">{contact.noscript}</p></noscript>
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="elapsed" value="" />
+        <div class="form-pair">
+          <div class="field"><label for="f-name">{f.name}</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="e-name" /><p class="field-error" id="e-name"></p></div>
+          <div class="field"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="e-email" /><p class="field-error" id="e-email"></p></div>
+        </div>
+        <div class="field"><label for="f-business">{f.business}</label><input id="f-business" name="business" autocomplete="organization" required maxlength="140" aria-describedby="e-business" /><p class="field-error" id="e-business"></p></div>
+        <div class="field">
+          <label for="f-service">{f.service}</label>
+          <select id="f-service" name="service" required aria-describedby="e-service">
+            <option value="">{f.select}</option>
+            {services.items.map((s) => <option value={s.id}>{s.name}</option>)}
+            <option value="unsure">{f.unsure}</option>
+          </select>
+          <p class="field-error" id="e-service"></p>
+        </div>
+        <div class="field"><label for="f-details">{f.details}</label><p class="hint" id="h-details">{f.detailsHint}</p><textarea id="f-details" name="details" rows="6" required maxlength="4000" aria-describedby="h-details e-details"></textarea><p class="field-error" id="e-details"></p></div>
+        <div class="trap" aria-hidden="true"><label for="f-trap">{f.trap}</label><input id="f-trap" name="hp_check" tabindex="-1" autocomplete="off" /></div>
+        <p class="hint">{contact.privacy} <a href={path(lang, 'privacy')}>{contact.privacyLink}</a></p>
+        <button class="button button-primary" type="submit">{contact.send}</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+      <aside>
+        <h2>{contact.asideTitle}</h2>
+        <ol class="next-steps">{contact.steps.map((s) => <li>{s}</li>)}</ol>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
+<script>
+  import '../../lib/contact-client';
+</script>

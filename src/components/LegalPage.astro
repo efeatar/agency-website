@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from './PageIntro.astro';
+import type { Language } from '../data/site';
+import { legal, legalLabels, type LegalKey } from '../data/legal';
+const { lang, page } = Astro.props as { lang: Language; page: LegalKey };
+const data = legal[lang][page];
+const title = legalLabels[lang][page];
+---
+<SiteLayout lang={lang} page={page} title={title} description={data.intro} noindex>
+  <PageIntro title={title} intro={data.intro}>
+    <p class="disclaimer">{legalLabels[lang].draft}</p>
+  </PageIntro>
+  <div class="section">
+    <div class="wrap legal">
+      {data.sections.map((s) => <section><h2>{s.title}</h2><p>{s.text}</p></section>)}
+    </div>
+  </div>
+</SiteLayout>

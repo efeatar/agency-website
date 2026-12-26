@@ -1,0 +1,7 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { langPaths, type Language } from '../../data/site';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+---
+<LegalPage lang={lang} page="terms" />

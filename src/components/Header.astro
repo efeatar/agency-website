@@ -1,0 +1,47 @@
+---
+import Wordmark from './Wordmark.astro';
+import { path, site, type Language, type PageKey } from '../data/site';
+interface Props { lang: Language; page?: PageKey | '' }
+const { lang, page = '' } = Astro.props;
+const { nav, ui } = site[lang];
+const items = ['services', 'industries', 'work', 'about', 'contact'] as const;
+const other = lang === 'en' ? 'hu' : 'en';
+---
+<header class="site-header">
+  <div class="wrap header-row">
+    <Wordmark lang={lang} />
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open={ui.menu} data-close={ui.close} hidden>{ui.menu}</button>
+    <div class="site-menu" id="site-menu">
+      <nav aria-label={ui.mainNav}>
+        <ul>
+          {items.map((key) => (
+            <li><a class:list={['nav-link', key === 'contact' && 'nav-contact']} href={path(lang, key)} aria-current={page === key ? 'page' : undefined}>{key === 'contact' ? site[lang].cta.button : nav[key]}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a class="lang-switch" href={path(other, page)} hreflang={other} lang={other} title={ui.switchName}>{ui.switchLabel}</a>
+    </div>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (toggle && header) {
+    // Without JavaScript the full menu stays visible; with it, small screens get a toggle.
+    header.classList.add('has-toggle');
+    toggle.hidden = false;
+    const set = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = (open ? toggle.dataset.close : toggle.dataset.open) ?? '';
+      document.body.classList.toggle('menu-open', open);
+      // Keep keyboard and screen-reader users inside the open menu.
+      document.querySelectorAll<HTMLElement>('main, .site-footer').forEach((el) => (el.inert = open));
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { set(false); toggle.focus(); }
+    });
+    matchMedia('(min-width: 961px)').addEventListener('change', () => set(false));
+  }
+</script>
